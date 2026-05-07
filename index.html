@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Navegador de Soluções — Quorum Brasil</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#111118;color:#e0e0e0;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh}
+.container{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.header{text-align:center;padding:2.5rem 1rem 2rem;border-bottom:1px solid rgba(186,117,23,0.2);margin-bottom:2rem}
+.logo{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:400;letter-spacing:10px;color:#fff;margin:0}
+.logo-sub{font-size:12px;letter-spacing:12px;color:#BA7517;margin:4px 0 0;font-weight:400}
+.sep{width:50px;height:2px;background:#BA7517;margin:1.25rem auto}
+.intro{font-size:15px;color:#9a9ab0;line-height:1.8;max-width:640px;margin:0 auto}
+.prompt{font-size:18px;font-weight:500;color:#fff;text-align:center;margin:0 0 1.25rem}
+.prompt-sub{font-size:14px;color:#6a6a80;text-align:center;margin:-0.75rem 0 1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-bottom:1.5rem}
+.q-btn{background:#1a1a2e;border:1px solid #2a2a3e;border-radius:10px;padding:14px 16px;cursor:pointer;text-align:left;font-size:14px;color:#d0d0e0;line-height:1.5;display:flex;align-items:center;gap:10px;transition:all 0.2s;font-family:inherit}
+.q-btn:hover{border-color:#BA7517;background:#1e1e32}
+.q-btn.active{border-color:#BA7517;background:#1e1a14}
+.q-btn .arrow{color:#BA7517;font-size:12px;flex-shrink:0;transition:transform 0.3s}
+.q-btn.active .arrow{transform:rotate(90deg)}
+.q-btn .q-text{flex:1}
+.answer{display:none;background:#13131f;border:1px solid #2a2a3e;border-left:3px solid #BA7517;border-radius:0 10px 10px 0;padding:1.5rem;margin-bottom:1.5rem;animation:fadeIn 0.3s ease}
+.answer.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.answer h3{font-size:18px;font-weight:500;color:#BA7517;margin:0 0 10px}
+.answer .desc{font-size:14px;color:#9a9ab0;line-height:1.8;margin:0 0 14px}
+.answer ul{margin:0 0 14px;padding-left:20px}
+.answer li{font-size:13px;color:#8a8aa0;margin-bottom:6px;line-height:1.6}
+.answer li::marker{color:#BA7517}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{font-size:11px;padding:4px 12px;border-radius:999px;background:rgba(186,117,23,0.12);color:#BA7517;border:1px solid rgba(186,117,23,0.25);letter-spacing:0.3px}
+.impact-box{margin-top:18px;background:#19192a;border:1px solid rgba(186,117,23,0.18);border-radius:10px;padding:16px 18px;position:relative}
+.impact-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#BA7517,rgba(186,117,23,0.1));border-radius:10px 10px 0 0}
+.impact-title{font-size:14px;font-weight:500;color:#d4a44a;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.impact-icon{width:20px;height:20px;border-radius:50%;background:rgba(186,117,23,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.impact-icon svg{width:12px;height:12px}
+.impact-list{margin:0;padding-left:0;list-style:none}
+.impact-list li{font-size:13px;color:#b0b0c8;margin-bottom:8px;line-height:1.6;padding-left:22px;position:relative}
+.impact-list li::before{content:'';position:absolute;left:0;top:7px;width:14px;height:14px;border-radius:50%;border:1.5px solid #BA7517;background:transparent}
+.impact-list li::after{content:'';position:absolute;left:4px;top:11px;width:6px;height:6px;border-radius:50%;background:#BA7517}
+.section-sep{display:flex;align-items:center;gap:12px;margin:2rem 0 1.5rem}
+.section-sep span{font-size:13px;color:#6a6a80;white-space:nowrap;letter-spacing:1px}
+.section-sep::before,.section-sep::after{content:'';flex:1;height:1px;background:rgba(186,117,23,0.15)}
+.footer{text-align:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid rgba(186,117,23,0.15);font-size:12px;color:#6a6a80}
+.footer a{color:#BA7517;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.all-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:1rem}
+.mini-card{background:#1a1a2e;border:1px solid #2a2a3e;border-radius:10px;padding:14px 16px;cursor:pointer;transition:all 0.2s}
+.mini-card:hover{border-color:#BA7517;background:#1e1e32}
+.mini-card h4{font-size:14px;font-weight:500;color:#BA7517;margin:0 0 6px}
+.mini-card p{font-size:12px;color:#6a6a80;line-height:1.5;margin:0}
+.back-btn{display:none;background:transparent;border:1px solid #2a2a3e;border-radius:8px;padding:8px 16px;color:#9a9ab0;font-size:13px;cursor:pointer;margin-bottom:1rem;font-family:inherit;transition:all 0.2s}
+.back-btn:hover{border-color:#BA7517;color:#BA7517}
+.back-btn.show{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:600px){.grid,.all-cards{grid-template-columns:1fr}.logo{font-size:28px;letter-spacing:6px}.container{padding:1.5rem 1rem}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<p class="logo">QUORUM</p>
+<p class="logo-sub">BRASIL</p>
+<div class="sep"></div>
+<p class="intro">Somos a Quorum Brasil, especialistas em pesquisa de mercado e consultoria. Há mais de 20 anos, transformamos dados em decisões estratégicas. Nossas metodologias unem conceitos sólidos de estatística com clareza na apresentação dos resultados, sempre com foco na escuta ativa e soluções personalizadas.</p>
+</div>
+<div class="section-sep"><span>Se você precisa saber...</span></div>
+<p class="prompt">O que você precisa resolver?</p>
+<p class="prompt-sub">Clique na pergunta que mais se aproxima da sua necessidade</p>
+<div class="grid" id="qgrid"></div>
+<button class="back-btn" id="backBtn" onclick="closeAll()">&#8592; Voltar às perguntas</button>
+<div id="qanswers"></div>
+<div class="section-sep"><span>Todas as metodologias</span></div>
+<div class="all-cards" id="allCards"></div>
+<div class="footer">
+<a href="https://quorumbrasil.com.br" target="_blank">quorumbrasil.com.br</a> — Pesquisa de mercado e consultoria estratégica<br>
+<span style="font-size:11px;color:#4a4a60;margin-top:6px;display:inline-block">Quorum Brasil &copy; 2025 — Todos os direitos reservados</span>
+</div>
+</div>
+<script>
+const data=[
+{q:"Meus clientes estão satisfeitos?",title:"Jornada de Satisfação",subtitle:"Vamos muito além do NPS!",desc:"Adotamos uma Metodologia Integrativa, abordando fatores que antecedem a satisfação e seus impactos. Não basta identificar os níveis de satisfação — ajudamos você a entender os elementos e contextos que influenciam esses números.",tags:["NPS","Recompra","Lealdade","Jornada de compra","Vulnerabilidades"],items:["Visibilidade e presença da marca","Orientação percebida: vendas ou cliente","Jornada de compra e relevância dos fatores","Nível de satisfação geral, por canais e segmentos","NPS explicado pela recomendação","Intenção de recompra e blindagem de clientes"],impact:["Você identifica exatamente onde estão os pontos de insatisfação — e prioriza correções com base em impacto real, não em achismo.","Descobre quais atributos blindam seus melhores clientes e quais vulnerabilidades a concorrência pode explorar.","Recebe um plano de ação direcionado que conecta satisfação a recompra, recomendação e lealdade — com métricas claras para acompanhar a evolução."]},
+{q:"Como minha marca é percebida?",title:"Imagem e Posicionamento da Marca",subtitle:"Cenários e vantagens sustentáveis",desc:"Metodologia robusta com ferramentas cientificamente comprovadas para analisar cenários e definir vantagens sustentáveis ou riscos de perda de espaço no mercado.",tags:["Branding","Posicionamento","Sentimentos","Competitividade"],items:["Mapeamento e jornada de decisão","Familiaridade e visibilidade espontânea/estimulada","Análise de sentimentos e imagem subjetiva","Atitude, intenção e comportamento","Personalidade e valores percebidos","Cenário competitivo: riscos e oportunidades"],impact:["Você enxerga com clareza como o mercado percebe sua marca versus os concorrentes — e identifica onde está ganhando ou perdendo espaço.","Descobre os valores e a personalidade que o consumidor associa à sua marca, permitindo alinhar comunicação e posicionamento.","Sai com um plano de ação claro e eficaz para reforçar sua posição de mercado ou corrigir percepções distorcidas."]},
+{q:"Meu preço está bem posicionado?",title:"Pesquisa e Análise de Preços",subtitle:"Olhar estratégico para decisão tática",desc:"O preço reflete diretamente a qualidade percebida pelo cliente. Trazemos um olhar estratégico para uma decisão tática, organizando o posicionamento de preço no mercado. Entrega em PowerBI.",tags:["Pricing","PowerBI","Margem","Concorrência","Ruptura"],items:["Características dos canais","Preços por linha, categoria ou produto","Margem sobre as tabelas","Flutuação e amplitude de preços","Concorrência e regiões","Ruptura de estoque","Desempenho das equipes comerciais"],impact:["Você visualiza em tempo real como seus preços se comparam à concorrência por região, canal e categoria — com dashboards interativos em PowerBI.","Identifica oportunidades de margem e situações de risco antes que afetem o resultado, permitindo ajustes táticos rápidos.","Integra a inteligência de preços com suas equipes comerciais, transformando dados em decisões de campo no dia a dia."]},
+{q:"Quanto do orçamento do cliente é meu?",title:"Share of Pocket",subtitle:"Alternativa ágil ao Market Share",desc:"Análise detalhada de quanto do total adquirido por um canal ou cliente é destinado à sua marca. Alternativa ágil e eficaz ao estudo de Market Share, com entrega em PowerBI e sumários em PPT.",tags:["Participação","B2B","B2C","PowerBI","Mapa interativo"],items:["Análise multidimensional e visão completa","Comparativo competitivo: até 4 concorrentes simultâneos","Categorizado por produtos, regiões e equipes","Mapas interativos em PowerBI","Monitoramento contínuo e ajustes estratégicos"],impact:["Você descobre quanto do orçamento de cada cliente vai para sua marca — e quanto vai para o concorrente, com granularidade por região e equipe.","Ganha uma ferramenta estratégica para ações táticas rápidas: sabe exatamente onde atacar para ampliar participação com menor esforço.","Monitora a evolução da sua fatia no bolso do cliente ao longo do tempo, ajustando a rota conforme o fluxo do negócio."]},
+{q:"Qual o tamanho do meu mercado?",title:"Mercado Potencial",subtitle:"De quem capturar mais participação",desc:"Análise profunda do volume de mercado identificando como, e de quem, sua marca pode capturar mais participação. Utilizamos dados primários e secundários para calcular volumes e preços médios.",tags:["TAM/SAM","Projeção 5 anos","Market Share","Valor e volume"],items:["Mercado total e mercado acessível","Projeções de evolução para os próximos 5 anos","Participação da marca e análise da concorrência","Estratégias para enfrentar novos entrantes","Cenário competitivo e perfis dos principais concorrentes","Valor e volume de mercado com comparativos temporais"],impact:["Você dimensiona com precisão o mercado total e o mercado acessível — e sabe exatamente quanto espaço ainda existe para crescer.","Recebe projeções de 5 anos que fundamentam planos de expansão, investimentos e decisões de entrada em novos mercados.","Identifica de quem capturar participação e como se posicionar frente a novos entrantes, com relatórios prontos para apresentar ao board."]},
+{q:"O que motiva meu consumidor?",title:"Comportamento do Consumidor",subtitle:"Drivers de compra e jornada de decisão",desc:"Compreensão profunda das motivações, hábitos e jornada de decisão do consumidor. Identificamos os drivers de compra e os fatores que influenciam escolhas em diferentes canais e segmentos.",tags:["Shopper","Hábitos","Jornada","Drivers","Segmentação"],items:["Perfil e segmentação do consumidor","Jornada e trajetória do shopper","Drivers de compra e fatores de decisão","Hábitos de consumo por canal","Tendências e mudanças comportamentais"],impact:["Você entende por que o consumidor escolhe (ou rejeita) sua marca em cada etapa da jornada — e pode agir sobre cada ponto de decisão.","Segmenta seu público com base em comportamento real, não em demografia genérica, otimizando investimentos em comunicação e trade.","Antecipa mudanças de hábito e tendências comportamentais, posicionando sua marca à frente do mercado."]},
+{q:"Meu novo produto vai funcionar?",title:"Novos Produtos ou Serviços",subtitle:"Inovação com validação de mercado",desc:"Combinamos inovação e melhorias em produtos existentes com análise detalhada de valor percebido pelo consumidor. Medimos o impacto das inovações na imagem da marca e na geração de negócios.",tags:["Conceito","Teste","Lançamento","Aderência","Service as a product"],items:["Avaliação geral e validação do conceito","Validação e ordenação dos benefícios","Valor percebido e atratividade competitiva","Compreensão e pontos falhos para melhoria","Atitude frente ao conceito e aceitação do público","Intenção e nível de aderência","Segmentos mais aderentes e público-alvo ideal"],impact:["Você valida o conceito antes de investir no lançamento — descobre se o produto resolve uma dor real e quanto o consumidor está disposto a pagar.","Identifica os benefícios que mais geram valor percebido e os pontos falhos que precisam de ajuste antes de ir ao mercado.","Sai com uma estratégia de lançamento precisa: público-alvo ideal, canais de compra, nível de aderência e impacto esperado na imagem da marca."]},
+{q:"O que é inegociável para o cliente?",title:"Análise das Condições Necessárias",subtitle:"O mínimo para estar no jogo",desc:"Procedimento estatístico avançado para entender o que é essencial — a condição necessária — para ser uma opção viável para o cliente, cuja marca ele deixará fora do jogo se essa condição não for atendida.",tags:["NCA","Must-have","Estatística avançada","Eficiência","Comunicação"],items:["Identificação de condições necessárias vs. suficientes","Redução de custos onde não existe valor para o cliente","Ampliação de negócios atendendo à demanda real","Excelente para novos produtos ou mercados competitivos","Direcionamento preciso de campanhas de comunicação"],impact:["Você descobre o que o cliente exige como mínimo absoluto — sem atender esse requisito, sua marca nem entra na lista de consideração.","Reduz custos eliminando investimentos em atributos que não geram valor percebido, e redireciona recursos para o que realmente importa.","Ganha vantagem competitiva ao identificar condições que a concorrência não atende — excelente para mercados saturados ou lançamento de novos produtos."]},
+{q:"Como reduzir perda de clientes?",title:"Lealdade e Retenção de Clientes",subtitle:"Recência, Frequência e Monetização",desc:"Baseada nos pilares de Recência, Frequência e Monetização (RFM), nossa solução analisa o perfil da carteira de clientes de forma precisa, criando pontuações que preveem comportamentos.",tags:["RFM","Churn","Fidelização","Reativação","ROI"],items:["Identificar clientes mais valiosos e engajados","Antecipar comportamentos e necessidades futuras","Ações de marketing direcionadas com maior ROI","Redução do churn e aumento da lealdade","Insights claros e acionáveis para o time de vendas"],impact:["Você identifica quais clientes estão prestes a abandonar sua marca — e age antes de perdê-los, com ações personalizadas por perfil RFM.","Descobre quem são seus clientes mais valiosos e cria estratégias de blindagem que custam menos do que conquistar novos.","Transforma dados de transação em inteligência acionável para o time de vendas — cada vendedor sabe exatamente quem priorizar e como abordar."]},
+{q:"Quais as tendências do meu setor?",title:"Análise Setorial",subtitle:"Dados secundários e especialistas",desc:"Solução baseada em dados secundários confiáveis e estimativas de especialistas para fornecer análise detalhada da dinâmica do setor, revelando tendências e identificando oportunidades.",tags:["Tendências","Oportunidades","Riscos","Estratégia","Players"],items:["Análise da dinâmica de mercado e players relevantes","Identificação de tendências e novos nichos","Antecipação de movimentos do mercado","Mapeamento de riscos e desafios específicos","Recomendações claras para ações assertivas e sustentáveis"],impact:["Você entende a dinâmica completa do seu setor — quem são os players, para onde o mercado está caminhando e onde estão os espaços abertos.","Antecipa riscos e movimentos da concorrência com base em dados confiáveis, não em intuição, fortalecendo sua posição estratégica.","Recebe recomendações claras e fundamentadas para decisões de alto impacto — seja para expandir, se proteger ou pivotar."]},
+{q:"E se o concorrente mudar o preço?",title:"Simulador de Market Share",subtitle:"Conjoint Analysis aplicada",desc:"Baseado na técnica de Conjoint Analysis, esse modelo econométrico permite projetar perda ou ganho de market share a partir de simulações em variáveis que impactam no seu negócio.",tags:["Conjoint","Simulação","Econometria","Cenários","Antecipação"],items:["Simulação de cenários de preço e atributos","Projeção de perda ou ganho de market share","Controle de movimentos da concorrência","Antecipação de ações estratégicas","Variáveis controladas ou obtidas via dados secundários"],impact:["Você simula cenários antes de agir — descobre quanto de market share ganha ao reduzir preço ou quanto perde se o concorrente fizer uma promoção.","Testa diferentes combinações de atributos e preços sem custo real, permitindo decisões baseadas em projeções econométricas sólidas.","Antecipa movimentos da concorrência com um modelo que roda cenários instantaneamente — uma ferramenta viva para reuniões estratégicas e decisões de pricing."]}
+];
+const grid=document.getElementById('qgrid');const answers=document.getElementById('qanswers');const allCards=document.getElementById('allCards');const backBtn=document.getElementById('backBtn');let activeIdx=-1;
+data.forEach((d,i)=>{const btn=document.createElement('button');btn.className='q-btn';btn.innerHTML='<span class="arrow">&#9654;</span><span class="q-text">'+d.q+'</span>';btn.onclick=()=>toggle(i);btn.id='qb'+i;grid.appendChild(btn);const ans=document.createElement('div');ans.className='answer';ans.id='qa'+i;let itemsHtml=d.items.map(it=>'<li>'+it+'</li>').join('');let tagsHtml=d.tags.map(t=>'<span class="tag">'+t+'</span>').join('');let impactHtml=d.impact.map(it=>'<li>'+it+'</li>').join('');ans.innerHTML='<h3>'+d.title+'</h3>'+(d.subtitle?'<p style="font-size:13px;color:#BA7517;margin:0 0 10px;font-style:italic">'+d.subtitle+'</p>':'')+'<p class="desc">'+d.desc+'</p><p style="font-size:13px;color:#6a6a80;letter-spacing:0.5px;margin:0 0 8px">O que se torna evidente neste projeto:</p><ul>'+itemsHtml+'</ul><div class="tag-row">'+tagsHtml+'</div><div class="impact-box"><p class="impact-title"><span class="impact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#BA7517" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>Como isso vai ajudar o seu negócio?</p><ul class="impact-list">'+impactHtml+'</ul></div>';answers.appendChild(ans);const mc=document.createElement('div');mc.className='mini-card';mc.onclick=()=>{toggle(i);document.getElementById('qb'+i).scrollIntoView({behavior:'smooth',block:'center'})};mc.innerHTML='<h4>'+d.title+'</h4><p>'+d.q+'</p>';allCards.appendChild(mc);});
+function toggle(i){if(activeIdx===i){document.getElementById('qb'+i).classList.remove('active');document.getElementById('qa'+i).classList.remove('show');backBtn.classList.remove('show');activeIdx=-1;return;}if(activeIdx>=0){document.getElementById('qb'+activeIdx).classList.remove('active');document.getElementById('qa'+activeIdx).classList.remove('show');}document.getElementById('qb'+i).classList.add('active');document.getElementById('qa'+i).classList.add('show');backBtn.classList.add('show');activeIdx=i;}
+function closeAll(){if(activeIdx>=0){document.getElementById('qb'+activeIdx).classList.remove('active');document.getElementById('qa'+activeIdx).classList.remove('show');}backBtn.classList.remove('show');activeIdx=-1;window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>test
